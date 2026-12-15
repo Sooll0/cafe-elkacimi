@@ -96,8 +96,16 @@ main h2 small{font-size:14px;color:var(--mute);font-weight:600}
 .ctl button.min{background:var(--line);color:var(--ink)}
 .ctl b{min-width:24px;text-align:center;font-size:16px}
 .ctl button.add{width:auto;border-radius:999px;padding:0 14px;font-size:14px;height:40px}
-@media(max-width:400px){.ctl button.add{padding:0 10px;font-size:13px}.card .ctl button{width:34px;height:34px;font-size:19px}.card .ctl b{min-width:18px}}
+@media(max-width:400px){.ctl button.add{padding:0 10px;font-size:13px}.card .ctl button:not(.add){width:34px;height:34px;font-size:19px}.card .ctl b{min-width:18px}}
 .p{white-space:nowrap}
+.card{position:relative}
+.card.sel{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint);background:color-mix(in srgb,var(--mint) 22%,var(--card))}
+.card.sel::before{content:"✓ " attr(data-q);position:absolute;top:8px;inset-inline-start:8px;z-index:1;background:var(--mint);color:#06281d;font-weight:800;font-size:15px;border-radius:999px;padding:3px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.row.sel{background:color-mix(in srgb,var(--mint) 22%,var(--card));box-shadow:inset 4px 0 0 var(--mint)}
+[dir=rtl] .row.sel{box-shadow:inset -4px 0 0 var(--mint)}
+.row.sel .n::after{content:" ✓ " attr(data-q);color:var(--mint)}
+.foot{flex-wrap:wrap;row-gap:8px}.foot .p{flex:none}.ctl button.add{white-space:nowrap}
+
 </style>
 <main class="wrap" id="menu"></main>
 
@@ -251,13 +259,13 @@ function refreshCart(){const t=T[L],k=LS.indexOf(L),ls=lines(),n=ls.reduce((s,x)
  document.getElementById('lines').innerHTML=ls.length?ls.map(([i,q,id])=>`<div class="ln"><div class="t"><span class="n">${esc(i[3][k])}</span><small>${i[2]} ${t.cur}</small></div><span class="ctl" data-id="${id}">${ctl(id)}</span></div>`).join(''):`<p class="empty">${t.emptyCart}</p>`;
  const wa=document.getElementById('wa');wa.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg())}`;wa.setAttribute('aria-disabled',!ls.length)}
 function change(n,d){cart[n]=Math.max(0,(cart[n]||0)+d);if(!cart[n])delete cart[n];save();
- document.querySelectorAll(`.ctl[data-id="${n}"]`).forEach(el=>el.innerHTML=ctl(n));refreshCart()}
+ document.querySelectorAll(`.ctl[data-id="${n}"]`).forEach(el=>{el.innerHTML=ctl(n);const c=el.closest('.card,.row');if(c){c.classList.toggle('sel',!!cart[n]);c.dataset.q=cart[n]||''}});refreshCart()}
 document.addEventListener('click',e=>{const b=e.target.closest('.ctl button');if(!b)return;change(+b.parentElement.dataset.id,b.dataset.a==='+'?1:-1)});
 const dlg=document.getElementById('dlg');
 document.getElementById('open').addEventListener('click',()=>{refreshCart();dlg.showModal()});
 document.getElementById('close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-document.getElementById('clr').addEventListener('click',()=>{cart={};save();document.querySelectorAll('.ctl').forEach(el=>el.innerHTML=ctl(+el.dataset.id));refreshCart()});
+document.getElementById('clr').addEventListener('click',()=>{cart={};save();document.querySelectorAll('.ctl').forEach(el=>el.innerHTML=ctl(+el.dataset.id));document.querySelectorAll('.sel').forEach(c=>{c.classList.remove('sel');c.dataset.q=''});refreshCart()});
 ['tbl','nte'].forEach(x=>document.getElementById(x).addEventListener('input',refreshCart));
 const nav=document.getElementById('nav'),menu=document.getElementById('menu'),q=document.getElementById('q');
 function render(){
@@ -273,8 +281,8 @@ function render(){
  menu.innerHTML=cats.length?cats.map(([c,it])=>{
   const ph=it.filter(i=>i[1]),no=it.filter(i=>!i[1]);
   return `<section id="${c[0]}"><h2>${esc(c[1+k])} <small>${it.length} ${t.items}</small></h2>`+
-   (ph.length?`<div class="grid">${ph.map(i=>`<article class="card"><img src="img/${i[1]}.jpg" alt="${nm(i)}" loading="lazy" width="640" height="640"><div class="b"><span class="n">${nm(i)}</span>${ds(i)}<div class="foot">${pr(i)}<span class="ctl" data-id="${id(i)}">${ctl(id(i))}</span></div></div></article>`).join('')}</div>`:'')+
-   (no.length?`<div class="list">${no.map(i=>`<div class="row"><div><div class="n">${nm(i)}</div>${ds(i)}</div><div class="side">${pr(i)}<span class="ctl" data-id="${id(i)}">${ctl(id(i))}</span></div></div>`).join('')}</div>`:'')+`</section>`
+   (ph.length?`<div class="grid">${ph.map(i=>`<article class="card${cart[id(i)]?' sel':''}" data-q="${cart[id(i)]||''}"><img src="img/${i[1]}.jpg" alt="${nm(i)}" loading="lazy" width="640" height="640"><div class="b"><span class="n">${nm(i)}</span>${ds(i)}<div class="foot">${pr(i)}<span class="ctl" data-id="${id(i)}">${ctl(id(i))}</span></div></div></article>`).join('')}</div>`:'')+
+   (no.length?`<div class="list">${no.map(i=>`<div class="row${cart[id(i)]?' sel':''}" data-q="${cart[id(i)]||''}"><div><div class="n">${nm(i)}</div>${ds(i)}</div><div class="side">${pr(i)}<span class="ctl" data-id="${id(i)}">${ctl(id(i))}</span></div></div>`).join('')}</div>`:'')+`</section>`
  }).join(''):`<p class="empty">${t.none}</p>`;
  watch();refreshCart();
 }
