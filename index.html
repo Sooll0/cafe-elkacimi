@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Café Elkacimi — Menu</title>
+<meta name="claude:search" content="A digital café menu in Arabic, French and English for a fictional café, opened from a QR code. Guests switch language, search and browse hot drinks, cold drinks, juices, breakfast, desserts, sandwiches, burgers, pizzas, salads and plates with photos and prices. Deep coffee-brown header, white photo cards and mint accents, like a restaurant QR menu.">
+<meta name="theme-color" content="#3b2219">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f6,#120d0b);--card:light-dark(#fff,#1d1613);--ink:light-dark(#22160f,#f3ece7);--mute:light-dark(#6e5f56,#b3a399);--line:light-dark(#ece4de,#2e241f);--br:#3b2219;--br2:#5a3627;--mint:#2fae84}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--br);color:#fff;overflow:hidden}
+.top{display:flex;justify-content:flex-end;padding-block:14px 0}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;min-height:40px;min-width:46px;border-radius:999px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--br)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:12px;padding-block:8px 26px}
+.hero h1{margin:0;font:700 clamp(36px,9vw,56px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.5px}
+.hero .sub{margin:6px 0 14px;font-size:clamp(17px,4.4vw,22px);color:#f1d9cc}
+.hero .tag{display:inline-block;background:var(--mint);color:#06281d;font-weight:800;font-size:14px;border-radius:999px;padding:4px 14px}
+.pic{aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid rgba(255,255,255,.12);max-width:320px;width:100%;justify-self:center}
+.pic img{width:100%;height:100%;object-fit:cover}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="ar" aria-pressed="true">ع</button>
+        <button data-l="fr" aria-pressed="false">FR</button>
+        <button data-l="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Café Elkacimi</h1>
+        <p class="sub" data-t="sub">قهوة، فطور، وأطباق طوال اليوم</p>
+        <span class="tag" data-t="hours">مفتوح كل يوم</span>
+      </div>
+      <div class="pic"><img src="img/hero.jpg" alt="Cappuccino" width="1000" height="1000"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{padding-block:10px 0}
+.search{width:100%;min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.chips a.on{background:var(--br);border-color:var(--br);color:#fff}
+</style>
+<nav>
+  <div class="wrap bar"><input class="search" id="q" type="search" autocomplete="off"></div>
+  <div class="wrap chips" id="nav"></div>
+</nav>
+
+<style>
+main section{padding-block:18px 4px;scroll-margin-top:130px}
+main h2{font-size:26px;line-height:1.1;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+main h2 small{font-size:14px;color:var(--mute);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:1;width:100%;height:auto;object-fit:cover;background:var(--line)}
+.card .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.n{font-weight:700;font-size:16px;line-height:1.3}
+.d{font-size:13px;color:var(--mute);line-height:1.45}
+.p{margin-top:auto;padding-top:6px;font-weight:800;font-size:17px;color:var(--br2)}
+:root[data-theme=dark] .p{color:#f0b89b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p{color:#f0b89b}}
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .p{margin:0;padding:0;flex:none;align-self:center}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+</style>
+<main class="wrap" id="menu"></main>
+
+<style>
+footer{background:var(--br);color:#fff;margin-top:30px;padding-block:24px 30px;text-align:center}
+footer b{font:700 22px Fraunces,Georgia,serif}
+footer p{margin:6px 0 0;font-size:14px;opacity:.8}
+</style>
+<footer>
+  <div class="wrap">
+    <b>Café Elkacimi</b>
+    <p data-t="foot">الأسعار بالدرهم وتشمل الخدمة</p>
+    <p data-t="photos">الصور: Unsplash</p>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+ ar:{sub:'قهوة، فطور، وأطباق طوال اليوم',hours:'مفتوح كل يوم',q:'ابحث في القائمة…',items:'صنف',cur:'درهم',none:'لا توجد نتائج',foot:'الأسعار بالدرهم وتشمل الخدمة',photos:'الصور: Unsplash'},
+ fr:{sub:'Café, petit-déjeuner et plats toute la journée',hours:'Ouvert tous les jours',q:'Rechercher dans le menu…',items:'articles',cur:'DH',none:'Aucun résultat',foot:'Prix en dirhams, service compris',photos:'Photos : Unsplash'},
+ en:{sub:'Coffee, breakfast and plates all day',hours:'Open every day',q:'Search the menu…',items:'items',cur:'MAD',none:'No results',foot:'Prices in dirhams, service included',photos:'Photos: Unsplash'}
+};
+const C=[
+ ['hot','مشروبات ساخنة','Boissons chaudes','Hot drinks'],
+ ['cold','مشروبات باردة','Boissons fraîches','Cold drinks'],
+ ['jus','عصائر طبيعية','Jus frais','Fresh juices'],
+ ['bf','الفطور','Petit-déjeuner','Breakfast'],
+ ['sweet','حلويات ومعجنات','Douceurs & viennoiseries','Sweets & pastries'],
+ ['sand','سندويتشات','Sandwiches','Sandwiches'],
+ ['burger','برغر','Burgers','Burgers'],
+ ['pizza','بيتزا','Pizzas','Pizzas'],
+ ['salad','سلطات','Salades','Salads'],
+ ['plats','أطباق ومعكرونة','Plats & pâtes','Plates & pasta']
+];
+// [cat,img,price,[ar,fr,en],[descAr,descFr,descEn]]
+const I=[
+ ['hot','espresso',10,['إسبريسو','Espresso','Espresso'],['قهوة مركزة','Café serré','Short, strong coffee']],
+ ['hot','americano',12,['قهوة سوداء','Café noir','Black coffee'],['','','']],
+ ['hot','nousnous',12,['نص نص','Nous-nous','Half & half'],['نصف قهوة ونصف حليب','Moitié café, moitié lait','Half coffee, half milk']],
+ ['hot','cappuccino',18,['كابتشينو','Cappuccino','Cappuccino'],['رغوة حليب كثيفة','Mousse de lait onctueuse','Thick milk foam']],
+ ['hot','latte',18,['كافي لاتيه','Café latte','Caffè latte'],['','','']],
+ ['hot','chocolat',20,['شوكولا ساخنة','Chocolat chaud','Hot chocolate'],['مع المارشميلو','Avec guimauves','With marshmallows']],
+ ['hot','the',12,['أتاي بالنعناع','Thé à la menthe','Moroccan mint tea'],['براد مغربي','Théière marocaine','Moroccan teapot']],
+ ['hot','',12,['شاي باللويزة','Thé verveine','Verbena tea'],['','','']],
+ ['cold','icedlatte',22,['قهوة مثلجة','Café glacé','Iced latte'],['','','']],
+ ['cold','icedmocha',25,['موكا مثلجة','Moka glacé','Iced mocha'],['قهوة، شوكولا، حليب','Café, chocolat, lait','Coffee, chocolate, milk']],
+ ['cold','shakechoc',28,['ميلك شيك شوكولا','Milkshake chocolat','Chocolate milkshake'],['','','']],
+ ['cold','shakefraise',28,['ميلك شيك فراولة','Milkshake fraise','Strawberry milkshake'],['','','']],
+ ['cold','mojito',25,['موهيتو بدون كحول','Mojito sans alcool','Virgin mojito'],['نعناع، ليمون، صودا','Menthe, citron vert, soda','Mint, lime, soda']],
+ ['cold','icedtea',18,['شاي مثلج','Thé glacé','Iced tea'],['','','']],
+ ['cold','',8,['ماء معدني','Eau minérale','Mineral water'],['','','']],
+ ['cold','',12,['مشروب غازي','Soda','Soft drink'],['','','']],
+ ['jus','orange',15,['عصير البرتقال','Jus d’orange','Orange juice'],['معصور الآن','Pressé minute','Freshly squeezed']],
+ ['jus','avocat',22,['عصير الأفوكادو','Jus d’avocat','Avocado smoothie'],['بالحليب والتمر','Au lait et aux dattes','With milk and dates']],
+ ['jus','banane',18,['عصير الموز','Jus de banane','Banana smoothie'],['','','']],
+ ['jus','fraise',20,['عصير الفراولة','Jus de fraise','Strawberry juice'],['','','']],
+ ['jus','mangue',25,['عصير المانجو','Jus de mangue','Mango smoothie'],['','','']],
+ ['jus','citronnade',15,['عصير الليمون','Citronnade','Lemonade'],['','','']],
+ ['bf','ptdej',40,['فطور مغربي','Petit-déjeuner marocain','Moroccan breakfast'],['مسمن، بغرير، زيت زيتون، عسل، أملو، مشروب','Msemen, baghrir, huile d’olive, miel, amlou, boisson','Msemen, baghrir, olive oil, honey, amlou, drink']],
+ ['bf','chakchouka',30,['شكشوكة','Chakchouka','Shakshuka'],['بيض بالطماطم والفلفل','Œufs, tomates et poivrons','Eggs in tomato and pepper']],
+ ['bf','omelette',25,['أومليت','Omelette','Omelette'],['بالجبن والأعشاب','Fromage et fines herbes','Cheese and herbs']],
+ ['bf','avotoast',30,['توست الأفوكادو','Avocado toast','Avocado toast'],['مع بيضة مسلوقة','Avec œuf poché','With a poached egg']],
+ ['bf','pancakes',30,['بان كيك','Pancakes','Pancakes'],['مع الفواكه والعسل','Fruits et miel','Fruit and honey']],
+ ['sweet','croissant',8,['كرواسون','Croissant','Croissant'],['','','']],
+ ['sweet','painchoc',9,['بان أو شوكولا','Pain au chocolat','Pain au chocolat'],['','','']],
+ ['sweet','crepe',25,['كريب شوكولا','Crêpe chocolat','Chocolate crêpe'],['','','']],
+ ['sweet','gaufre',25,['وافل','Gaufre','Waffle'],['مع الفواكه الحمراء','Fruits rouges','With red berries']],
+ ['sweet','cheesecake',30,['تشيز كيك','Cheesecake','Cheesecake'],['','','']],
+ ['sweet','gateau',25,['كعكة الشوكولا','Gâteau au chocolat','Chocolate cake'],['','','']],
+ ['sweet','glace',20,['آيس كريم','Glace','Ice cream'],['ثلاث كرات','Trois boules','Three scoops']],
+ ['sand','club',35,['كلوب سندويتش','Club sandwich','Club sandwich'],['دجاج، بيض، جبن، خضر، مع بطاطس','Poulet, œuf, fromage, crudités, frites','Chicken, egg, cheese, salad, fries']],
+ ['sand','panini',30,['بانيني','Panini','Panini'],['دجاج وجبن','Poulet et fromage','Chicken and cheese']],
+ ['sand','wrap',32,['راب دجاج','Wrap poulet','Chicken wrap'],['','','']],
+ ['sand','shawarma',30,['شاورما','Shawarma','Shawarma'],['دجاج، صلصة الثوم','Poulet, sauce à l’ail','Chicken, garlic sauce']],
+ ['sand','frites',15,['بطاطس مقلية','Frites','French fries'],['','','']],
+ ['burger','burger',40,['تشيز برغر','Cheeseburger','Cheeseburger'],['لحم بقري، جبن شيدر، مع بطاطس','Bœuf, cheddar, frites','Beef, cheddar, fries']],
+ ['burger','chickenburger',38,['برغر دجاج','Chicken burger','Chicken burger'],['دجاج مقرمش، مع بطاطس','Poulet croustillant, frites','Crispy chicken, fries']],
+ ['pizza','pizzamarg',45,['بيتزا مارغريتا','Pizza margherita','Margherita pizza'],['طماطم، موزاريلا، ريحان','Tomate, mozzarella, basilic','Tomato, mozzarella, basil']],
+ ['pizza','pizzafromage',55,['بيتزا الأجبان الأربعة','Pizza quatre fromages','Four cheese pizza'],['','','']],
+ ['pizza','pizzaveg',50,['بيتزا الخضر','Pizza végétarienne','Veggie pizza'],['','','']],
+ ['salad','cesar',40,['سلطة سيزر','Salade César','Caesar salad'],['دجاج، خس، بارميزان، خبز محمص','Poulet, laitue, parmesan, croûtons','Chicken, lettuce, parmesan, croutons']],
+ ['salad','saladethon',35,['سلطة التون','Salade au thon','Tuna salad'],['','','']],
+ ['plats','bolo',50,['سباغيتي بولونيز','Spaghetti bolognaise','Spaghetti bolognese'],['','','']],
+ ['plats','pastecreme',55,['معكرونة بالدجاج والكريمة','Pâtes poulet à la crème','Creamy chicken pasta'],['','','']],
+ ['plats','pouletgrille',60,['دجاج مشوي','Poulet grillé','Grilled chicken'],['مع الخضر','Avec légumes','With vegetables']],
+ ['plats','tajine',65,['طاجين','Tajine','Tagine'],['طاجين اليوم','Tajine du jour','Tagine of the day']]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS=['ar','fr','en'];
+let L=(navigator.language||'ar').slice(0,2);if(!LS.includes(L))L='en';
+try{const s=localStorage.getItem('elk-lang');if(LS.includes(s))L=s}catch(e){}
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),q=document.getElementById('q');
+function render(){
+ const t=T[L],k=LS.indexOf(L),term=q.value.trim().toLowerCase();
+ document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]});
+ q.placeholder=t.q;q.setAttribute('aria-label',t.q);
+ const match=i=>!term||i[3].concat(i[4]).join(' ').toLowerCase().includes(term);
+ const cats=C.map(c=>[c,I.filter(i=>i[0]===c[0]&&match(i))]).filter(x=>x[1].length);
+ nav.innerHTML=cats.map(([c])=>`<a href="#${c[0]}">${esc(c[1+k])}</a>`).join('');
+ const pr=i=>`<span class="p">${i[2]} ${t.cur}</span>`,nm=i=>esc(i[3][k]),ds=i=>i[4][k]?`<span class="d">${esc(i[4][k])}</span>`:'';
+ menu.innerHTML=cats.length?cats.map(([c,it])=>{
+  const ph=it.filter(i=>i[1]),no=it.filter(i=>!i[1]);
+  return `<section id="${c[0]}"><h2>${esc(c[1+k])} <small>${it.length} ${t.items}</small></h2>`+
+   (ph.length?`<div class="grid">${ph.map(i=>`<article class="card"><img src="img/${i[1]}.jpg" alt="${nm(i)}" loading="lazy" width="640" height="640"><div class="b"><span class="n">${nm(i)}</span>${ds(i)}${pr(i)}</div></article>`).join('')}</div>`:'')+
+   (no.length?`<div class="list">${no.map(i=>`<div class="row"><div><div class="n">${nm(i)}</div>${ds(i)}</div>${pr(i)}</div>`).join('')}</div>`:'')+`</section>`
+ }).join(''):`<p class="empty">${t.none}</p>`;
+ watch();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('elk-lang',L)}catch(e){};render()}));
+q.addEventListener('input',render);
+let io;
+function watch(){
+ if(io)io.disconnect();
+ io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;nav.querySelectorAll('a').forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollBy({left:r.left-n.left-(n.width-r.width)/2,behavior:'smooth'})}})})},{rootMargin:'-140px 0px -65% 0px'});
+ menu.querySelectorAll('section').forEach(s=>io.observe(s));
+}
+render();
+}
+</script>
+</body>
+</html>
