@@ -39,7 +39,7 @@ header{background:var(--br);color:#fff;overflow:hidden}
   <div class="wrap">
     <div class="top">
       <div class="lang" role="group" aria-label="Language">
-        <button data-l="ar" aria-pressed="true">ع</button>
+        <button data-l="ar" aria-pressed="true" style="font-family:Cairo,sans-serif">عربي</button>
         <button data-l="fr" aria-pressed="false">FR</button>
         <button data-l="en" aria-pressed="false">EN</button>
       </div>
@@ -88,8 +88,61 @@ main h2 small{font-size:14px;color:var(--mute);font-weight:600}
 .row:first-child{border-top:0}
 .row .p{margin:0;padding:0;flex:none;align-self:center}
 .empty{color:var(--mute);padding:30px 0;text-align:center}
+.foot{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.foot .p{margin:0;padding:0}
+.row .side{display:flex;align-items:center;gap:10px;flex:none}
+.ctl{display:flex;align-items:center;gap:2px;flex:none}
+.ctl button{width:40px;height:40px;border-radius:50%;border:0;background:var(--br);color:#fff;font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center}
+.ctl button.min{background:var(--line);color:var(--ink)}
+.ctl b{min-width:24px;text-align:center;font-size:16px}
+.ctl button.add{width:auto;border-radius:999px;padding:0 14px;font-size:14px;height:40px}
+@media(max-width:400px){.ctl button.add{padding:0 10px;font-size:13px}.card .ctl button{width:34px;height:34px;font-size:19px}.card .ctl b{min-width:18px}}
+.p{white-space:nowrap}
 </style>
 <main class="wrap" id="menu"></main>
+
+<style>
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);pointer-events:none}
+.bar button{pointer-events:auto;width:100%;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border:0;border-radius:16px;background:var(--mint);color:#06281d;font-weight:800;font-size:17px;padding:0 18px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.bar .cnt{background:#06281d;color:#fff;border-radius:999px;min-width:28px;height:28px;display:inline-grid;place-items:center;font-size:14px;padding:0 8px}
+body.hascart{padding-bottom:90px}
+dialog{border:0;padding:0;width:100%;max-width:560px;max-height:88vh;border-radius:22px 22px 0 0;margin:auto auto 0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.sh{display:flex;flex-direction:column;max-height:88vh}
+.sh header{background:none;color:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px}
+.sh h3{margin:0;font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:22px;cursor:pointer}
+.lines{overflow:auto;padding:0 18px}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln .t{display:flex;flex-direction:column}
+.ln small{color:var(--mute)}
+.form{padding:12px 18px;display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.form input,.form textarea{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:46px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding:6px 18px 0}
+.act{display:grid;gap:8px;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
+.wa{display:flex;justify-content:center;align-items:center;gap:8px;min-height:54px;border-radius:14px;background:#25d366;color:#05301a;font-weight:800;font-size:17px;text-decoration:none}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+.clr{min-height:44px;border:0;background:none;color:var(--mute);font-weight:600;cursor:pointer;text-decoration:underline}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin:0}
+</style>
+<div class="bar" id="bar" hidden><button id="open"><span><span class="cnt" id="cnt">0</span> <span data-t="view">عرض الطلب</span></span><span id="sum"></span></button></div>
+<dialog id="dlg" aria-labelledby="dh">
+  <div class="sh">
+    <header><h3 id="dh" data-t="yours">طلبك</h3><button class="x" id="close" aria-label="Close">×</button></header>
+    <div class="lines" id="lines"></div>
+    <div class="tot"><span data-t="total">المجموع</span><span id="tot"></span></div>
+    <div class="form">
+      <label><span data-t="table">رقم الطاولة</span><input id="tbl" inputmode="numeric" autocomplete="off"></label>
+      <label><span data-t="note">ملاحظة (اختياري)</span><textarea id="nte" rows="2"></textarea></label>
+    </div>
+    <div class="act">
+      <a class="wa" id="wa" target="_blank" rel="noopener" href="#"><span data-t="send">أرسل الطلب عبر واتساب</span></a>
+      <p class="hint" data-t="hint">سيفتح واتساب برسالة جاهزة، اضغط إرسال.</p>
+      <button class="clr" id="clr" data-t="clear">إفراغ الطلب</button>
+    </div>
+  </div>
+</dialog>
 
 <style>
 footer{background:var(--br);color:#fff;margin-top:30px;padding-block:24px 30px;text-align:center}
@@ -107,10 +160,11 @@ footer p{margin:6px 0 0;font-size:14px;opacity:.8}
 <script>
 {
 const T={
- ar:{sub:'قهوة، فطور، وأطباق طوال اليوم',hours:'مفتوح كل يوم',q:'ابحث في القائمة…',items:'صنف',cur:'درهم',none:'لا توجد نتائج',foot:'الأسعار بالدرهم وتشمل الخدمة',photos:'الصور: Unsplash'},
- fr:{sub:'Café, petit-déjeuner et plats toute la journée',hours:'Ouvert tous les jours',q:'Rechercher dans le menu…',items:'articles',cur:'DH',none:'Aucun résultat',foot:'Prix en dirhams, service compris',photos:'Photos : Unsplash'},
- en:{sub:'Coffee, breakfast and plates all day',hours:'Open every day',q:'Search the menu…',items:'items',cur:'MAD',none:'No results',foot:'Prices in dirhams, service included',photos:'Photos: Unsplash'}
+ ar:{sub:'قهوة، فطور، وأطباق طوال اليوم',hours:'مفتوح كل يوم',q:'ابحث في القائمة…',items:'صنف',cur:'درهم',none:'لا توجد نتائج',foot:'الأسعار بالدرهم وتشمل الخدمة',photos:'الصور: Unsplash',add:'أضف',view:'عرض الطلب',yours:'طلبك',total:'المجموع',table:'رقم الطاولة',note:'ملاحظة (اختياري)',send:'أرسل الطلب عبر واتساب',hint:'سيفتح واتساب برسالة جاهزة، اضغط إرسال.',clear:'إفراغ الطلب',emptyCart:'لم تختر شيئاً بعد',order:'طلب جديد',tableW:'الطاولة',noteW:'ملاحظة',addA:'أضف إلى الطلب',minus:'إنقاص'},
+ fr:{sub:'Café, petit-déjeuner et plats toute la journée',hours:'Ouvert tous les jours',q:'Rechercher dans le menu…',items:'articles',cur:'DH',none:'Aucun résultat',foot:'Prix en dirhams, service compris',photos:'Photos : Unsplash',add:'Ajouter',view:'Voir la commande',yours:'Votre commande',total:'Total',table:'Numéro de table',note:'Remarque (facultatif)',send:'Envoyer la commande par WhatsApp',hint:'WhatsApp s’ouvre avec le message prêt, appuyez sur Envoyer.',clear:'Vider la commande',emptyCart:'Rien de choisi pour l’instant',order:'Nouvelle commande',tableW:'Table',noteW:'Remarque',addA:'Ajouter à la commande',minus:'Retirer'},
+ en:{sub:'Coffee, breakfast and plates all day',hours:'Open every day',q:'Search the menu…',items:'items',cur:'MAD',none:'No results',foot:'Prices in dirhams, service included',photos:'Photos: Unsplash',add:'Add',view:'View order',yours:'Your order',total:'Total',table:'Table number',note:'Note (optional)',send:'Send order on WhatsApp',hint:'WhatsApp opens with the message ready, tap Send.',clear:'Clear order',emptyCart:'Nothing chosen yet',order:'New order',tableW:'Table',noteW:'Note',addA:'Add to order',minus:'Remove one'}
 };
+const PHONE=''; // café WhatsApp number, e.g. '2126XXXXXXXX'. Empty = choose a contact
 const C=[
  ['hot','مشروبات ساخنة','Boissons chaudes','Hot drinks'],
  ['cold','مشروبات باردة','Boissons fraîches','Cold drinks'],
@@ -180,6 +234,31 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const LS=['ar','fr','en'];
 let L=(navigator.language||'ar').slice(0,2);if(!LS.includes(L))L='en';
 try{const s=localStorage.getItem('elk-lang');if(LS.includes(s))L=s}catch(e){}
+
+let cart={};try{cart=JSON.parse(localStorage.getItem('elk-cart')||'{}')||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem('elk-cart',JSON.stringify(cart))}catch(e){}}
+function ctl(n){const t=T[L],q=cart[n]||0;return q?`<button class="min" data-a="-" aria-label="${t.minus}">−</button><b>${q}</b><button data-a="+" aria-label="${t.addA}">+</button>`:`<button class="add" data-a="+" aria-label="${t.addA}">+ ${t.add}</button>`}
+function lines(){return Object.entries(cart).filter(([,q])=>q>0).map(([n,q])=>[I[n],q,+n]).filter(x=>x[0])}
+function total(){return lines().reduce((s,[i,q])=>s+i[2]*q,0)}
+function msg(){const t=T[L],k=LS.indexOf(L),tb=document.getElementById('tbl').value.trim(),nt=document.getElementById('nte').value.trim();
+ let m=`${t.order} — Café Elkacimi\n`;if(tb)m+=`${t.tableW}: ${tb}\n`;m+='\n';
+ for(const [i,q] of lines())m+=`${q} × ${i[3][k]} — ${i[2]*q} ${t.cur}\n`;
+ m+=`\n${t.total}: ${total()} ${t.cur}`;if(nt)m+=`\n${t.noteW}: ${nt}`;return m}
+function refreshCart(){const t=T[L],k=LS.indexOf(L),ls=lines(),n=ls.reduce((s,x)=>s+x[1],0);
+ document.getElementById('bar').hidden=!n;document.body.classList.toggle('hascart',!!n);
+ document.getElementById('cnt').textContent=n;document.getElementById('sum').textContent=`${total()} ${t.cur}`;
+ document.getElementById('tot').textContent=`${total()} ${t.cur}`;
+ document.getElementById('lines').innerHTML=ls.length?ls.map(([i,q,id])=>`<div class="ln"><div class="t"><span class="n">${esc(i[3][k])}</span><small>${i[2]} ${t.cur}</small></div><span class="ctl" data-id="${id}">${ctl(id)}</span></div>`).join(''):`<p class="empty">${t.emptyCart}</p>`;
+ const wa=document.getElementById('wa');wa.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg())}`;wa.setAttribute('aria-disabled',!ls.length)}
+function change(n,d){cart[n]=Math.max(0,(cart[n]||0)+d);if(!cart[n])delete cart[n];save();
+ document.querySelectorAll(`.ctl[data-id="${n}"]`).forEach(el=>el.innerHTML=ctl(n));refreshCart()}
+document.addEventListener('click',e=>{const b=e.target.closest('.ctl button');if(!b)return;change(+b.parentElement.dataset.id,b.dataset.a==='+'?1:-1)});
+const dlg=document.getElementById('dlg');
+document.getElementById('open').addEventListener('click',()=>{refreshCart();dlg.showModal()});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.getElementById('clr').addEventListener('click',()=>{cart={};save();document.querySelectorAll('.ctl').forEach(el=>el.innerHTML=ctl(+el.dataset.id));refreshCart()});
+['tbl','nte'].forEach(x=>document.getElementById(x).addEventListener('input',refreshCart));
 const nav=document.getElementById('nav'),menu=document.getElementById('menu'),q=document.getElementById('q');
 function render(){
  const t=T[L],k=LS.indexOf(L),term=q.value.trim().toLowerCase();
@@ -190,14 +269,14 @@ function render(){
  const match=i=>!term||i[3].concat(i[4]).join(' ').toLowerCase().includes(term);
  const cats=C.map(c=>[c,I.filter(i=>i[0]===c[0]&&match(i))]).filter(x=>x[1].length);
  nav.innerHTML=cats.map(([c])=>`<a href="#${c[0]}">${esc(c[1+k])}</a>`).join('');
- const pr=i=>`<span class="p">${i[2]} ${t.cur}</span>`,nm=i=>esc(i[3][k]),ds=i=>i[4][k]?`<span class="d">${esc(i[4][k])}</span>`:'';
+ const pr=i=>`<span class="p">${i[2]} ${t.cur}</span>`,id=i=>I.indexOf(i),nm=i=>esc(i[3][k]),ds=i=>i[4][k]?`<span class="d">${esc(i[4][k])}</span>`:'';
  menu.innerHTML=cats.length?cats.map(([c,it])=>{
   const ph=it.filter(i=>i[1]),no=it.filter(i=>!i[1]);
   return `<section id="${c[0]}"><h2>${esc(c[1+k])} <small>${it.length} ${t.items}</small></h2>`+
-   (ph.length?`<div class="grid">${ph.map(i=>`<article class="card"><img src="img/${i[1]}.jpg" alt="${nm(i)}" loading="lazy" width="640" height="640"><div class="b"><span class="n">${nm(i)}</span>${ds(i)}${pr(i)}</div></article>`).join('')}</div>`:'')+
-   (no.length?`<div class="list">${no.map(i=>`<div class="row"><div><div class="n">${nm(i)}</div>${ds(i)}</div>${pr(i)}</div>`).join('')}</div>`:'')+`</section>`
+   (ph.length?`<div class="grid">${ph.map(i=>`<article class="card"><img src="img/${i[1]}.jpg" alt="${nm(i)}" loading="lazy" width="640" height="640"><div class="b"><span class="n">${nm(i)}</span>${ds(i)}<div class="foot">${pr(i)}<span class="ctl" data-id="${id(i)}">${ctl(id(i))}</span></div></div></article>`).join('')}</div>`:'')+
+   (no.length?`<div class="list">${no.map(i=>`<div class="row"><div><div class="n">${nm(i)}</div>${ds(i)}</div><div class="side">${pr(i)}<span class="ctl" data-id="${id(i)}">${ctl(id(i))}</span></div></div>`).join('')}</div>`:'')+`</section>`
  }).join(''):`<p class="empty">${t.none}</p>`;
- watch();
+ watch();refreshCart();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('elk-lang',L)}catch(e){};render()}));
 q.addEventListener('input',render);
